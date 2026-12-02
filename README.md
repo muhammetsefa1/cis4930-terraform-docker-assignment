@@ -30,10 +30,17 @@ terraform apply
 docker ps --filter network=cis4930-iac-validation
 docker network inspect cis4930-iac-validation
 docker exec test-client wget -qO- http://web
+bash test.sh  # Asserts HTTP content and bind-mount contents; exits nonzero on failure.
 # Collect verification output before destroying the environment.
 terraform plan  # Expected: No changes.
 terraform destroy
 ```
+
+Alternatively, `bash verify.sh` records the full lifecycle in local `evidence/`
+logs, including a second plan with exit code 0 and successful destruction. It also
+demonstrates that `test.sh` rejects incorrect expected content with exit code 1.
+Collect the logs before closing your terminal; the environment is destroyed by
+the end of this script. Both scripts stop on unexpected failures.
 
 The provider lock file is committed. Terraform state, saved plans, provider
 downloads, and credentials are excluded from Git. Requires the container names
